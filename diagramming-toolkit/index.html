@@ -1,0 +1,87 @@
+<!--
+  Copyright (c) 2026, Oracle and/or its affiliates.
+  Licensed under the Universal Permissive License v 1.0 as shown at https://oss.oracle.com/licenses/upl/.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OCI Diagramming Toolkit</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="oracle">ORACLE</span><span>OCI Diagramming Toolkit</span></div>
+    <label class="design-name">Architecture <input id="designName" value="Untitled architecture" aria-label="Architecture name" /></label>
+    <div class="actions">
+      <button id="newDesign" title="Start a new architecture">New</button>
+      <button id="downloadDesign">Download JSON</button>
+      <label class="button">Upload JSON<input id="uploadDesign" type="file" accept="application/json" hidden /></label>
+      <button id="exportSvg">Export SVG</button>
+    </div>
+  </header>
+  <main>
+    <aside class="palette" aria-label="OCI resource palette">
+      <section class="pattern-library" aria-labelledby="patternsHeading"><div class="panel-heading"><h2 id="patternsHeading">Pattern Library</h2><p>Import creates a fully independent, editable design.</p></div><input id="patternSearch" type="search" placeholder="Search patterns" aria-label="Search pattern library" /><div id="patternList"></div></section>
+      <div class="panel-heading"><h2>OCI palette</h2><p>Drag a resource onto the canvas, or click to add it at the next available position.</p></div>
+      <section><h3>Foundation</h3><div id="foundation" class="palette-items"></div></section>
+      <section><h3>Networking</h3><div id="networking" class="palette-items"></div></section>
+      <section><h3>Compute &amp; Containers</h3><div id="compute" class="palette-items"></div></section>
+      <section><h3>Data</h3><div id="data" class="palette-items"></div></section>
+      <section><h3>Security</h3><div id="security" class="palette-items"></div></section>
+    </aside>
+    <section class="workspace">
+      <div class="viewbar"><span>Views</span><div id="viewTabs" class="view-tabs"></div><button id="addView" class="icon-button" title="Create a view">＋</button><button id="deleteView" class="icon-button" title="Remove current view">−</button></div>
+      <div id="canvasWrap" class="canvas-wrap">
+        <svg id="canvas" viewBox="0 0 1400 850" role="application" aria-label="Architecture canvas"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e5e7eb" stroke-width="1" /></pattern></defs><rect width="100%" height="100%" fill="url(#grid)" /></svg>
+        <div id="emptyState" class="empty-state">Drag OCI resources here, or start with a template.</div>
+      </div>
+    </section>
+    <aside class="inspector" aria-label="Selected resource properties">
+      <section class="layers-panel" aria-labelledby="layersHeading">
+        <div class="panel-heading"><h2 id="layersHeading">Layers</h2><p>Top/front first. Select an item here when it is hidden on the canvas.</p></div>
+        <ol id="layersList" class="layers-list" aria-label="Active view layers, top to bottom"></ol>
+        <button id="resetLayerOrder" type="button">Reset layer order</button>
+      </section>
+      <div class="panel-heading"><h2>Properties</h2><p id="selectionHint">Select a resource to edit it.</p></div>
+      <p id="patternProvenance" class="provenance">Independent editable design</p>
+      <form id="propertyForm" hidden>
+        <label>Name<input id="propName" /></label>
+        <label>Type<input id="propType" disabled /></label>
+        <label>Parent<select id="propParent"></select></label>
+        <label>Notes<textarea id="propNotes" rows="5" placeholder="Architecture assumptions or review notes"></textarea></label>
+        <label>Structured details<textarea id="propDetails" rows="4" placeholder="cidr=10.0.0.0/16&#10;availabilityDomain=AD-1"></textarea></label>
+        <fieldset class="layer-controls">
+          <legend>Layer order</legend>
+          <p>Order applies only to this view.</p>
+          <div>
+            <button type="button" id="sendBack" title="Send to back">Send to back</button>
+            <button type="button" id="sendBackward" title="Send backward">Backward</button>
+            <button type="button" id="bringForward" title="Bring forward">Forward</button>
+            <button type="button" id="bringFront" title="Bring to front">Bring to front</button>
+          </div>
+        </fieldset>
+        <button type="submit" class="primary">Apply changes</button>
+        <button type="button" id="deleteResource" class="danger">Delete resource</button>
+      </form>
+      <form id="connectionForm" class="connections-form">
+        <h3>Connections</h3>
+        <p>Connections describe topology; they do not change containment.</p>
+        <label>Source<select id="connectionSource"></select></label>
+        <label>Target<select id="connectionTarget"></select></label>
+        <label>Type<select id="connectionType"><option value="connectivity">Connectivity</option><option value="drg-attachment">DRG attachment</option></select></label>
+        <label>Label<input id="connectionLabel" placeholder="Optional label" /></label>
+        <button type="submit">Add connection</button>
+        <ul id="connectionList" aria-label="Connections"></ul>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </aside>
+  </main>
+  <footer>Local browser application · Design model and view layouts remain separate · JSON stays on your device</footer>
+    <script src="model.js"></script>
+    <script src="assets/official-oci/official-icons.js"></script>
+  <script src="patterns.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

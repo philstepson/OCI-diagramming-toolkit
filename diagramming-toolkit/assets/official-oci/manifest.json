@@ -1,0 +1,126 @@
+{
+  "sourcePage": "https://docs.oracle.com/en-us/iaas/Content/General/Reference/graphicsfordiagrams.htm",
+  "downloadUrl": "https://docs.oracle.com/en-us/iaas/Content/General/Reference/graphicsfordiagrams.htm",
+  "archiveFile": "OCI-Style-Guide-for-Drawio.zip",
+  "archiveSha256": "8e20646de88b6197f7b2ce941219fdb61e88b2b6276e3e7b5e0ce046445174e8",
+  "archiveDate": "2026-07-14T13:17:21.709Z",
+  "archiveContentsVersion": "OCI Architecture Diagram Toolkit v24.2 (archive entry)",
+  "libraryEntry": "OCI Style Guide for Drawio/OCI Library.xml",
+  "selectedMappings": {
+    "vcn": {
+      "sourceTitle": "Physical - Grouping - VCN",
+      "mappingKind": "direct-exact"
+    },
+    "subnet": {
+      "sourceTitle": "Physical - Grouping - Subnet",
+      "mappingKind": "direct-exact"
+    },
+    "route-table": {
+      "sourceTitle": "Networking - Route Table",
+      "mappingKind": "direct-exact"
+    },
+    "security-list": {
+      "sourceTitle": "Identity and Security - Security Lists",
+      "mappingKind": "direct-exact"
+    },
+    "internet-gateway": {
+      "sourceTitle": "Networking - Internet Gateway",
+      "mappingKind": "direct-exact"
+    },
+    "nat-gateway": {
+      "sourceTitle": "Networking - NAT Gateway",
+      "mappingKind": "direct-exact"
+    },
+    "service-gateway": {
+      "sourceTitle": "Networking - Service Gateway",
+      "mappingKind": "direct-exact"
+    },
+    "drg": {
+      "sourceTitle": "Networking - Dynamic Routing Gateway DRG",
+      "mappingKind": "direct-exact"
+    },
+    "cpe": {
+      "sourceTitle": "Networking - Customer Premises Equipment CPE",
+      "mappingKind": "direct-exact"
+    },
+    "fastconnect": {
+      "sourceTitle": "Physical - Special Connectors - FastConnect - Vertical",
+      "mappingKind": "direct-exact"
+    },
+    "ipsec-vpn": {
+      "sourceTitle": "Physical - Special Connectors - Site-to-site-VPN - Vertical",
+      "mappingKind": "direct-exact"
+    },
+    "compute": {
+      "sourceTitle": "Compute - Virtual Machine VM",
+      "mappingKind": "direct-exact"
+    },
+    "application": {
+      "sourceTitle": "Logical - Components - OCI Component",
+      "mappingKind": "direct-exact"
+    },
+    "oke": {
+      "sourceTitle": "Developer Services - Container Engine for Kubernetes",
+      "mappingKind": "direct-exact"
+    },
+    "database-system": {
+      "sourceTitle": "Database - Database System",
+      "mappingKind": "direct-exact"
+    },
+    "exadata": {
+      "sourceTitle": "Database - Exadata",
+      "mappingKind": "direct-exact"
+    },
+    "autonomous-database": {
+      "sourceTitle": "Database - Autonomous DB",
+      "mappingKind": "direct-exact"
+    },
+    "load-balancer": {
+      "sourceTitle": "Networking - Load Balancer",
+      "mappingKind": "direct-exact"
+    },
+    "firewall": {
+      "sourceTitle": "Identity and Security - Firewall",
+      "mappingKind": "direct-exact"
+    },
+    "waf": {
+      "sourceTitle": "Identity and Security - WAF",
+      "mappingKind": "direct-exact"
+    },
+    "private-endpoint": {
+      "sourceTitle": "Developer Services - Private Endpoint IP",
+      "mappingKind": "direct-exact"
+    },
+    "node-pool": {
+      "sourceTitle": "Developer Services - Container Engine for Kubernetes",
+      "mappingKind": "closest-semantic",
+      "rationale": "The v24.2 OCI library has no separate Node Pool stencil. The official Container Engine for Kubernetes service icon is the closest OCI-specific representation and is not presented as a direct Node Pool icon."
+    },
+    "functions": {
+      "sourceTitle": "Compute - Functions",
+      "mappingKind": "direct-exact"
+    },
+    "object-storage": {
+      "sourceTitle": "Storage - Object Storage",
+      "mappingKind": "direct-exact"
+    },
+    "vault": {
+      "sourceTitle": "Identity and Security - Vault",
+      "mappingKind": "direct-exact"
+    },
+    "network-security-group": {
+      "sourceTitle": "Identity and Security - NSG",
+      "mappingKind": "direct-exact"
+    },
+    "network-firewall": {
+      "sourceTitle": "Identity and Security - Firewall",
+      "mappingKind": "direct-exact"
+    },
+    "cloud-guard": {
+      "sourceTitle": "Identity and Security - Cloud Guard",
+      "mappingKind": "direct-exact"
+    }
+  },
+  "rendering": "All selected mappings embed an offline SVG data URI. Direct SVG source is retained when available; draw.io stencils are converted at extraction time.",
+  "generatedBy": "scripts/extract-official-oci-icons.js (Node built-ins only)"
+}

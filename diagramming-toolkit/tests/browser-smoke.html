@@ -1,0 +1,37 @@
+<!-- Copyright (c) 2026, Oracle and/or its affiliates. Licensed under the Universal Permissive License v 1.0. -->
+<!doctype html>
+<meta charset="utf-8" />
+<title>OCI Diagramming Toolkit browser smoke tests</title>
+<style>body{font:14px/1.45 system-ui;margin:24px;color:#1f2937}#results{padding-left:20px}.pass{color:#17663a}.fail{color:#b42318}iframe{position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none}</style>
+<h1>OCI Diagramming Toolkit browser smoke tests</h1>
+<p id="summary">Running browser-level critical-flow checks…</p><ul id="results"></ul>
+<iframe id="app" title="Toolkit test frame" src="../index.html"></iframe>
+<script>
+(() => {
+  const results=document.querySelector('#results'), summary=document.querySelector('#summary'), frame=document.querySelector('#app');
+  const report=(name,ok,error='')=>{const row=document.createElement('li');row.className=ok?'pass':'fail';row.textContent=`${ok?'PASS':'FAIL'} — ${name}${error?`: ${error}`:''}`;results.append(row);if(!ok)throw new Error(`${name}: ${error}`);};
+  const check=(name,fn)=>{try{fn();report(name,true);}catch(error){report(name,false,error.message);}};
+  frame.addEventListener('load',()=>{
+    const win=frame.contentWindow, doc=frame.contentDocument;
+    try {
+      win.confirm=()=>true;win.prompt=()=> 'Review view';
+      const cards=[...doc.querySelectorAll('.pattern-card')];
+      check('all six pattern cards render',()=>{if(cards.length!==6)throw new Error(`expected 6, got ${cards.length}`);});
+      cards.forEach(card=>{const name=card.querySelector('strong').textContent;card.querySelector('button').click();check(`${name} imports into the canvas`,()=>{const resources=doc.querySelectorAll('#canvas g.resource').length,layers=doc.querySelectorAll('#layersList button').length;if(!resources||layers!==resources)throw new Error(`resources=${resources}, layers=${layers}`);if(!doc.querySelector('#patternProvenance').textContent.includes(name))throw new Error('provenance was not rendered');});});
+      const firstLayer=doc.querySelector('#layersList button');firstLayer.click();
+      check('hidden-resource recovery selects from Layers',()=>{if(doc.querySelector('#propertyForm').hidden)throw new Error('properties did not open');});
+      const name=doc.querySelector('#propName');name.value='Reviewed resource';doc.querySelector('#propNotes').value='Browser smoke test annotation';doc.querySelector('#propertyForm').dispatchEvent(new win.Event('submit',{bubbles:true,cancelable:true}));
+      check('details and annotations remain editable',()=>{if(doc.querySelector('#status').textContent!=='Resource properties applied.')throw new Error('resource edit was not saved');if(!doc.querySelector('#layersList').textContent.includes('Reviewed resource'))throw new Error('edited name was not rendered');});
+      const beforeOrder=doc.querySelector('#layersList').textContent;doc.querySelector('#sendBack').click();
+      check('layer controls reorder the active view',()=>{if(doc.querySelector('#layersList').textContent===beforeOrder)throw new Error('order did not change');});
+      doc.querySelector('#addView').click();
+      check('view creation preserves the rendered architecture',()=>{const tabs=doc.querySelectorAll('#viewTabs button');if(tabs.length!==2||![...tabs].some(tab=>tab.textContent==='Review view'))throw new Error('view was not created');if(doc.querySelectorAll('#canvas g.resource').length===0)throw new Error('resources were not retained');});
+      doc.querySelector('#exportSvg').click();
+      check('SVG export control produces a serializable SVG canvas',()=>{const svg=doc.querySelector('#canvas');if(!new win.XMLSerializer().serializeToString(svg).includes('<svg'))throw new Error('canvas did not serialize');});
+      const movable=doc.querySelector('#canvas g.resource:not(.container)'),id=movable.dataset.id,original=movable.getAttribute('transform'),rect=doc.querySelector('#canvas').getBoundingClientRect();movable.dispatchEvent(new win.MouseEvent('mousedown',{bubbles:true,button:0,clientX:rect.left+300,clientY:rect.top+300}));win.dispatchEvent(new win.MouseEvent('mousemove',{bubbles:true,clientX:rect.left+340,clientY:rect.top+325}));win.dispatchEvent(new win.MouseEvent('mouseup',{bubbles:true,button:0,clientX:rect.left+340,clientY:rect.top+325}));
+      check('canvas resource drag updates its position',()=>{const moved=doc.querySelector(`#canvas g.resource[data-id="${id}"]`);if(moved.getAttribute('transform')===original)throw new Error('resource did not move');});
+      summary.textContent=`All ${results.children.length} browser smoke checks passed.`;summary.className='pass';
+    } catch (error) { summary.textContent=`Browser smoke test failed: ${error.message}`;summary.className='fail'; }
+  },{once:true});
+})();
+</script>
